@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: documitra-backend
+    env: node
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: PORT
+        value: "4000"
+      - key: MONGODB_URI
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: WEB_ORIGIN
+        sync: false
+      - key: EMBEDDING_PROVIDER
+        value: hash
+      - key: VECTOR_STORE_PROVIDER
+        value: cosine
