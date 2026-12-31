@@ -1,3 +1,4 @@
+# DocuMitra local Qdrant vector database
 services:
   qdrant:
     image: qdrant/qdrant:latest

@@ -1,3 +1,4 @@
+# DocuMitra gitignore
 node_modules/
 dist/
 build/
