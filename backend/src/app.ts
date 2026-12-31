@@ -19,21 +19,30 @@ export function createApp() {
   app.use(express.json({ limit: '2mb' }));
 
   const allowedOrigins = env.WEB_ORIGIN.split(',')
-    .map((o) => o.trim())
+    .map((o) => o.trim().replace(/\/$/, ''))
     .filter(Boolean);
 
-  app.use(
-    cors({
-      origin: (origin, cb) => {
-        if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
-          cb(null, true);
-        } else {
-          cb(new Error('Not allowed by CORS'));
-        }
-      },
-      credentials: false,
-    })
-  );
+  const corsOptions: cors.CorsOptions = {
+    origin: (origin, cb) => {
+      if (!origin) return cb(null, true);
+      const clean = origin.replace(/\/$/, '');
+      if (
+        allowedOrigins.includes('*') ||
+        allowedOrigins.includes(clean) ||
+        clean === 'https://frontend-i4hp.vercel.app' ||
+        clean.endsWith('.vercel.app')
+      ) {
+        return cb(null, true);
+      }
+      return cb(new Error(`Not allowed by CORS: ${origin}`));
+    },
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    credentials: false,
+  };
+
+  app.use(cors(corsOptions));
+  app.options('*', cors(corsOptions));
 
   app.get('/', (_req, res) => {
     res.json({ ok: true, service: 'documitra-backend', message: 'API is working' });
