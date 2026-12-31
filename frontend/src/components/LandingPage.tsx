@@ -74,7 +74,7 @@ export function LandingPage({ onGetStarted, onSignIn }: LandingPageProps) {
 
           {/* 3D Floating Visual Card */}
           <div className="animate-float-3d mx-auto w-full max-w-md">
-            <div className="rounded-3xl border border-white/90 bg-white/80 p-7 shadow-2xl shadow-violet-500/15 backdrop-blur-xl">
+            <div className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-2xl shadow-indigo-500/10 ring-1 ring-indigo-100/70">
               <div className="flex flex-col items-center gap-5">
                 <div className="grid w-full grid-cols-4 gap-2.5">
                   {[
@@ -85,7 +85,7 @@ export function LandingPage({ onGetStarted, onSignIn }: LandingPageProps) {
                   ].map((item) => (
                     <div
                       key={item.label}
-                      className="flex flex-col items-center gap-2 rounded-2xl bg-slate-50/90 py-3.5 shadow-sm ring-1 ring-slate-100"
+                      className="flex flex-col items-center gap-2 rounded-2xl border border-slate-100 bg-slate-50 py-3.5 transition hover:-translate-y-1 hover:shadow-md"
                     >
                       <div className={`flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br ${item.bg} text-white shadow-md`}>
                         <item.icon className="h-4 w-4" />
@@ -95,21 +95,36 @@ export function LandingPage({ onGetStarted, onSignIn }: LandingPageProps) {
                   ))}
                 </div>
 
-                <div className="h-6 w-0.5 rounded-full bg-gradient-to-b from-violet-400 to-fuchsia-400" />
+                <div className="h-6 w-0.5 rounded-full bg-gradient-to-b from-indigo-300 to-indigo-500" />
 
-                <div className="icon-3d flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-violet-500 via-fuchsia-500 to-sky-500 text-white">
+                <div className="icon-3d flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-sky-500 text-white">
                   <Sparkles className="h-9 w-9" />
                 </div>
 
-                <div className="h-6 w-0.5 rounded-full bg-gradient-to-b from-fuchsia-400 to-sky-400" />
+                <div className="h-6 w-0.5 rounded-full bg-gradient-to-b from-indigo-500 to-sky-400" />
 
-                <div className="flex w-full items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-violet-50 via-fuchsia-50 to-sky-50 py-3.5 ring-1 ring-violet-100">
-                  <Lock className="h-4 w-4 text-violet-600" />
-                  <span className="text-xs font-bold text-slate-700">Private • Cited • Saved</span>
+                <div className="flex w-full items-center justify-center gap-2.5 rounded-2xl border border-indigo-100 bg-indigo-50/60 py-3.5">
+                  <Lock className="h-4 w-4 text-indigo-600" />
+                  <span className="text-xs font-bold text-indigo-900">Private • Cited • Saved</span>
                 </div>
               </div>
             </div>
           </div>
+        </section>
+
+        {/* Highlights Strip */}
+        <section className="mt-14 grid grid-cols-2 gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:grid-cols-4">
+          {[
+            { value: '< 2s', label: 'Streaming AI replies' },
+            { value: '100%', label: 'Private per account' },
+            { value: '4 Types', label: 'PDF, TXT, MD & URLs' },
+            { value: '[1] Cited', label: 'Exact source snippets' },
+          ].map((stat) => (
+            <div key={stat.label} className="text-center">
+              <p className="text-2xl font-extrabold tracking-tight text-indigo-600">{stat.value}</p>
+              <p className="mt-1 text-xs font-medium text-slate-500">{stat.label}</p>
+            </div>
+          ))}
         </section>
 
         {/* Colorful Feature Cards */}
