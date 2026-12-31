@@ -3,6 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "DocuMitra — AI Document & Knowledge Assistant with RAG and Groq",
+  "author": "Hardik Mathur",
   "workspaces": [
     "backend",
     "frontend"
