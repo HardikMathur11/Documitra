@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowRight, BookOpen, Lock, Sparkles, UploadCloud, Zap, MessageSquareHeart } from 'lucide-react';
 
 interface LandingPageProps {
@@ -5,7 +6,15 @@ interface LandingPageProps {
   onSignIn: () => void;
 }
 
+const INPUT_MODES = [
+  { key: 'PDF', icon: UploadCloud, label: 'PDF', bg: 'from-violet-500 to-purple-600', note: 'Drop PDFs up to 10 MB • Auto-chunked' },
+  { key: 'Docs', icon: BookOpen, label: 'Docs', bg: 'from-fuchsia-500 to-pink-500', note: 'Upload TXT & Markdown files instantly' },
+  { key: 'URLs', icon: Zap, label: 'URLs', bg: 'from-sky-500 to-cyan-500', note: 'Fetch & index any public web page' },
+  { key: 'Notes', icon: MessageSquareHeart, label: 'Notes', bg: 'from-amber-500 to-orange-500', note: 'Paste raw text & save to your account' },
+] as const;
+
 export function LandingPage({ onGetStarted, onSignIn }: LandingPageProps) {
+  const [activeMode, setActiveMode] = useState<(typeof INPUT_MODES)[number]>(INPUT_MODES[0]);
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       {/* Navbar */}
@@ -77,35 +86,39 @@ export function LandingPage({ onGetStarted, onSignIn }: LandingPageProps) {
             <div className="rounded-3xl border border-slate-200/80 bg-white p-7 shadow-2xl shadow-indigo-500/10 ring-1 ring-indigo-100/70">
               <div className="flex flex-col items-center gap-5">
                 <div className="grid w-full grid-cols-4 gap-2.5">
-                  {[
-                    { icon: UploadCloud, label: 'PDF', bg: 'from-violet-500 to-purple-600' },
-                    { icon: BookOpen, label: 'Docs', bg: 'from-fuchsia-500 to-pink-500' },
-                    { icon: Zap, label: 'URLs', bg: 'from-sky-500 to-cyan-500' },
-                    { icon: MessageSquareHeart, label: 'Notes', bg: 'from-amber-500 to-orange-500' },
-                  ].map((item) => (
-                    <div
-                      key={item.label}
-                      className="flex flex-col items-center gap-2 rounded-2xl border border-slate-100 bg-slate-50 py-3.5 transition hover:-translate-y-1 hover:shadow-md"
-                    >
-                      <div className={`flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br ${item.bg} text-white shadow-md`}>
-                        <item.icon className="h-4 w-4" />
-                      </div>
-                      <span className="text-[11px] font-bold text-slate-700">{item.label}</span>
-                    </div>
-                  ))}
+                  {INPUT_MODES.map((item) => {
+                    const isActive = activeMode.key === item.key;
+                    return (
+                      <button
+                        key={item.key}
+                        type="button"
+                        onClick={() => setActiveMode(item)}
+                        className={`flex flex-col items-center gap-2 rounded-2xl border py-3.5 transition ${
+                          isActive
+                            ? 'border-indigo-400 bg-indigo-50/70 -translate-y-1 shadow-md ring-2 ring-indigo-500/20'
+                            : 'border-slate-100 bg-slate-50 hover:-translate-y-0.5 hover:shadow-sm'
+                        }`}
+                      >
+                        <div className={`flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br ${item.bg} text-white shadow-md`}>
+                          <item.icon className="h-4 w-4" />
+                        </div>
+                        <span className="text-[11px] font-bold text-slate-700">{item.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
 
                 <div className="h-6 w-0.5 rounded-full bg-gradient-to-b from-indigo-300 to-indigo-500" />
 
-                <div className="icon-3d flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-sky-500 text-white">
+                <div className="icon-3d flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-indigo-600 via-violet-600 to-sky-500 text-white transition hover:scale-105">
                   <Sparkles className="h-9 w-9" />
                 </div>
 
                 <div className="h-6 w-0.5 rounded-full bg-gradient-to-b from-indigo-500 to-sky-400" />
 
-                <div className="flex w-full items-center justify-center gap-2.5 rounded-2xl border border-indigo-100 bg-indigo-50/60 py-3.5">
-                  <Lock className="h-4 w-4 text-indigo-600" />
-                  <span className="text-xs font-bold text-indigo-900">Private • Cited • Saved</span>
+                <div className="flex w-full items-center justify-center gap-2 rounded-2xl border border-indigo-100 bg-indigo-50/60 px-3 py-3.5 text-center transition-all">
+                  <Lock className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
+                  <span className="text-xs font-semibold text-indigo-900">{activeMode.note}</span>
                 </div>
               </div>
             </div>
