@@ -368,11 +368,7 @@ export default function App() {
   const totalChunks = docs.reduce((s, d) => s + (d.chunkCount || 0), 0);
 
   return (
-    <div className="relative flex h-screen overflow-hidden bg-gradient-to-br from-[#fdf4ff] via-[#f0f7ff] to-[#ecfeff] text-slate-900 dark:from-[#090d16] dark:via-[#0b1120] dark:to-[#0f172a] dark:text-slate-100">
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="animate-orb absolute -top-28 left-1/4 h-[28rem] w-[28rem] rounded-full bg-fuchsia-300/30 blur-[110px] dark:bg-fuchsia-600/15" />
-        <div className="animate-orb-delayed absolute -bottom-24 right-1/5 h-[26rem] w-[26rem] rounded-full bg-sky-300/35 blur-[110px] dark:bg-sky-600/15" />
-      </div>
+    <div className="flex h-screen overflow-hidden bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
 
       {toast && (
         <div

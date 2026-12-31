@@ -7,21 +7,14 @@ interface LandingPageProps {
 
 export function LandingPage({ onGetStarted, onSignIn }: LandingPageProps) {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#fdf4ff] via-[#f0f7ff] to-[#ecfeff] text-slate-900">
-      {/* Colorful animated 3D background orbs */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="animate-orb absolute -top-24 -left-16 h-[28rem] w-[28rem] rounded-full bg-fuchsia-300/35 blur-[110px]" />
-        <div className="animate-orb-delayed absolute top-24 right-0 h-[30rem] w-[30rem] rounded-full bg-sky-300/40 blur-[120px]" />
-        <div className="animate-orb absolute -bottom-24 left-1/3 h-[26rem] w-[26rem] rounded-full bg-amber-200/45 blur-[110px]" />
-      </div>
-
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       {/* Navbar */}
-      <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 border-b border-slate-200/80 bg-white/80 backdrop-blur sticky top-0 z-20">
         <div className="flex items-center gap-2.5">
-          <div className="icon-3d flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-fuchsia-500 via-violet-500 to-sky-500 text-white">
-            <Sparkles className="h-5 w-5" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
+            <Sparkles className="h-4.5 w-4.5" />
           </div>
-          <span className="text-xl font-extrabold tracking-tight bg-gradient-to-r from-violet-700 via-fuchsia-600 to-sky-600 bg-clip-text text-transparent">
+          <span className="text-lg font-bold tracking-tight text-slate-900">
             DocuMitra
           </span>
         </div>
@@ -29,13 +22,13 @@ export function LandingPage({ onGetStarted, onSignIn }: LandingPageProps) {
         <nav className="flex items-center gap-3">
           <button
             onClick={onSignIn}
-            className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-white/70 hover:text-violet-700"
+            className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
           >
             Sign in
           </button>
           <button
             onClick={onGetStarted}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/25 transition hover:-translate-y-0.5 hover:shadow-xl"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
           >
             Get started <ArrowRight className="h-4 w-4" />
           </button>
