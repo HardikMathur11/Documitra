@@ -35,6 +35,10 @@ export function createApp() {
     })
   );
 
+  app.get('/', (_req, res) => {
+    res.json({ ok: true, service: 'documitra-backend', message: 'API is working' });
+  });
+
   app.get('/api/health', (_req, res) => {
     const dbState = mongoose.connection.readyState === 1 ? 'connected' : 'disconnected';
     res.json({
